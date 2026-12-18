@@ -31,7 +31,7 @@ exports.createRoom = async (req, res, next) => {
   }
 };
 
-exports.getRooms = async (req, res, next) => {
+exports.getAllRooms = async (req, res, next) => {
   try {
     const rooms = await Room.find();
     res.status(200).json({
@@ -43,6 +43,8 @@ exports.getRooms = async (req, res, next) => {
     next(error);
   }
 };
+
+exports.getRooms = exports.getAllRooms;
 
 exports.getRoomById = async (req, res, next) => {
   try {
@@ -91,6 +93,19 @@ exports.updateRoom = async (req, res, next) => {
 exports.deleteRoom = async (req, res, next) => {
   try {
     validateObjectId(req.params.id);
+
+    if (mongoose.models.Booking) {
+      const existingBooking = await mongoose.models.Booking.findOne({
+        roomId: req.params.id
+      });
+
+      if (existingBooking) {
+        const error = new Error("Room cannot be deleted because associated bookings exist");
+        error.statusCode = 409;
+        throw error;
+      }
+    }
+
     const room = await Room.findByIdAndDelete(req.params.id);
 
     if (!room) {

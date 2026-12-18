@@ -1,7 +1,7 @@
 const express = require("express");
 const {
   createRoom,
-  getRooms,
+  getAllRooms,
   getRoomById,
   updateRoom,
   deleteRoom
@@ -10,7 +10,7 @@ const {
 const router = express.Router();
 
 router.post("/", createRoom);
-router.get("/", getRooms);
+router.get("/", getAllRooms);
 router.get("/:id", getRoomById);
 router.put("/:id", updateRoom);
 router.delete("/:id", deleteRoom);

@@ -2,13 +2,18 @@ require("dotenv").config();
 
 const express = require("express");
 const connectDB = require("./config/db");
+require("./models/Booking");
 const roomRoutes = require("./routes/roomRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
 const errorMiddleware = require("./middleware/errorMiddleware");
 
 const app = express();
 
 app.use(express.json());
 app.use("/api/rooms", roomRoutes);
+app.use("/api/customers", customerRoutes);
+app.use("/api/bookings", bookingRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

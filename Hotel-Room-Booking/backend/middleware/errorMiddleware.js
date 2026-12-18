@@ -4,7 +4,7 @@ const errorMiddleware = (error, req, res, next) => {
 
   if (error.name === "CastError") {
     statusCode = 400;
-    message = "Invalid room ID";
+    message = "Invalid ID";
   }
 
   if (error.name === "ValidationError") {
